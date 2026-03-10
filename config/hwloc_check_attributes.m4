@@ -14,6 +14,7 @@
 # Copyright © 2009-2021 Inria.  All rights reserved.
 # Copyright © 2009 Université Bordeaux
 # Copyright © 2010 Cisco Systems, Inc.  All rights reserved.
+# Copyright © 2026 Université de Reims Champagne-Ardenne. All rights reserved.
 # See COPYING in top-level directory.
 #
 # Redistribution and use in source and binary forms, with or without
@@ -65,8 +66,8 @@ AC_DEFUN([_HWLOC_ATTRIBUTE_FAIL_SEARCH],[
              [GREP=grep])
 
     if test -s conftest.err ; then
-        for i in ignore skip ; do
-            $GREP -iq $i conftest.err
+        for i in ignore skip 'unknown attribute' 'attribute.*ignored' 'ignoring.*attribute' ; do
+            $GREP -iq "\\<$i" conftest.err
             if test "$?" = "0" ; then
                 hwloc_cv___attribute__[$1]=0
                 break;
